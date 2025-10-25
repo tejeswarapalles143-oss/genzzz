@@ -1,0 +1,198 @@
+/* ============ Kidz World - style.css ============ */
+/* Fonts (safe fallbacks if offline) */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap');
+
+/* Design tokens */
+:root{
+  --brand-pink:#ff6a7d;
+  --brand-orange:#ff9a4d;
+  --brand-yellow:#ffd45a;
+  --brand-blue:#2f80ed;
+  --ink-900:#0f172a;
+  --ink-700:#374151;
+  --ink-500:#6b7280;
+  --ink-200:#e5e7eb;
+  --bg:#ffffff;
+  --radius-8:8px;
+  --radius-12:12px;
+  --radius-20:20px;
+}
+
+/* Reset */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink-900);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.4}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,h4,h5,h6{margin:0;color:var(--ink-900)}
+p{margin:0}
+
+/* Utilities from your HTML */
+.flex{display:flex}
+.space-between{justify-content:space-between}
+.space-evenly{justify-content:space-evenly}
+.center{align-items:center}
+
+/* -------- Nav -------- */
+nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--ink-200);padding:12px 24px;height:68px;align-items:center}
+nav img{height:28px}
+#cart{gap:10px;align-items:center}
+#cart img{width:28px;height:28px}
+#cart p{font-weight:700;color:var(--ink-900)}
+
+/* -------- Hero Header -------- */
+header{
+  position:relative;
+  height:420px;
+  border-radius:0 0 var(--radius-20) var(--radius-20);
+  overflow:hidden;
+  /* Two-layer background: gradient + kids image on the right */
+  background:
+    linear-gradient(135deg,var(--brand-pink) 0%, var(--brand-orange) 55%, var(--brand-yellow) 100%),
+    url("./assets/hero-kids.png");
+  background-repeat:no-repeat,no-repeat;
+  background-size:cover, auto 100%;
+  background-position:center, right bottom;
+}
+.header-text{
+  flex-direction:column;
+  gap:0;
+  padding:64px 32px;
+  color:#fff;
+  max-width:760px;
+}
+header h1{
+  font-family:"Playfair Display",serif;
+  font-weight:800;
+  font-size:64px;
+  line-height:1.05;
+  letter-spacing:-0.5px;
+  color:#fff;
+}
+header h5{
+  margin-top:16px;
+  font-weight:800;
+  letter-spacing:.2px;
+  color:#fff;
+  font-size:18px;
+}
+
+/* -------- Sections -------- */
+.section-container{max-width:1200px;margin:48px auto;padding:0 24px;gap:56px;flex-direction:column}
+.section{margin-bottom:8px}
+.section h2{
+  font-family:"Playfair Display",serif;
+  font-size:32px;
+  margin:8px 0 24px;
+  color:var(--ink-900);
+}
+
+/* Card grid */
+.container{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.container>div{
+  flex:0 0 calc(16.66% - 20px); /* 6-up desktop */
+  min-width:180px;
+}
+
+/* Book cards */
+.books{
+  width:180px;
+  height:230px;
+  object-fit:cover;
+  border-radius:12px;
+  box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+h3{font-size:16px;margin:12px 0 4px}
+h4{font-size:12px;color:var(--ink-500);font-weight:600;margin:0 0 12px}
+
+/* Game cards (yellow tile) */
+.games{
+  width:240px;
+  height:200px;
+  background:var(--brand-yellow);
+  border-radius:12px;
+  padding:24px;
+  object-fit:contain;
+  box-shadow:0 8px 20px rgba(0,0,0,.06);
+}
+
+/* Craft cards */
+.crafts{
+  width:220px;
+  height:220px;
+  object-fit:contain;
+  border-radius:12px;
+  box-shadow:0 8px 20px rgba(0,0,0,.06);
+  background:#fff;
+}
+
+/* Buy row */
+.buy{align-items:center;margin-top:4px}
+.buy p{font-weight:800;color:var(--ink-900)}
+
+/* Add button */
+.button{
+  cursor:pointer;
+  background:var(--brand-blue);
+  color:#fff;
+  padding:8px 12px;
+  border-radius:10px;
+  align-items:center;
+  gap:8px;
+  min-width:64px;
+  transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.button h6{margin:0;font-size:12px;letter-spacing:.3px}
+.button img{width:14px;height:14px;filter:brightness(0) invert(1)}
+.button:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(47,128,237,.22)}
+.button:active{transform:translateY(0);}
+
+/* -------- Footer -------- */
+footer{
+  margin-top:56px;
+  padding:40px 24px;
+  background:var(--ink-900);
+  color:#fff;
+  border-radius:24px 24px 0 0;
+  align-items:center;
+}
+footer h2{color:#fff;margin-bottom:12px}
+footer img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.25)}
+#details{gap:14px;align-items:flex-start}
+#details h3{color:#fff}
+#details p{color:#e5e7eb}
+
+/* -------- Responsive (Mobile mock) -------- */
+@media (max-width: 780px){
+  nav{padding:10px 16px;height:62px}
+  #cart p{font-size:14px}
+
+  header{
+    height:360px;
+    background-size:cover, 80% auto;   /* kids smaller on mobile */
+    background-position:center, right -10px top;
+    border-radius:0 0 18px 18px;
+  }
+  .header-text{padding:28px 16px;max-width:none}
+  header h1{font-size:44px}
+  header h5{font-size:16px}
+
+  .section-container{margin:24px auto;padding:0 16px;gap:28px}
+  .section h2{text-align:center;margin:4px 0 16px}
+
+  /* 1-up stacked card like the mobile screenshot */
+  .container{justify-content:center}
+  .container>div{flex:0 1 100%;max-width:360px;margin:0 auto 28px}
+
+  .books{width:100%;height:auto;border-radius:12px}
+  .games{width:100%;height:260px}
+  .crafts{width:100%;height:auto}
+
+  h3,h4{text-align:center}
+  .buy{width:100%;max-width:320px;margin:8px auto 0}
+}
+
+/* Small phones */
+@media (max-width: 380px){
+  header h1{font-size:38px}
+  .container>div{max-width:320px}
+  .buy{max-width:280px}
+}
